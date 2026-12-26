@@ -5,3 +5,5 @@ playwright-report/
 data/raw/
 REPORT.md
 .DS_Store
+coverage/
+.tmp/

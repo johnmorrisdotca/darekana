@@ -3,17 +3,20 @@ import { MANIFEST } from "@johnmorrisdotca/kamon-crests/manifest";
 import { getStats } from "@johnmorrisdotca/nanori/full";
 import { findNames } from "@johnmorrisdotca/nanori/tags";
 import { articles } from "./articles.mjs";
+import { characterMeanings } from "./meanings.mjs";
 import { peopleByName } from "./people.mjs";
 
 const groupSize = 32;
 const directory = "data/names";
+await mkdir("data/raw", { recursive: true });
+const character = await characterMeanings();
 const names = new Map();
 const readings = findNames("surnames", { limit: getStats().surnames });
 for (const { kanji, hiragana, romaji, count, parts } of readings) {
   if (!names.has(kanji)) {
     names.set(kanji, {
       readings: [],
-      characters: parts.map(({ char, reading, meaning }) => ({ char, reading, meaning })),
+      characters: parts.map(character),
       crests: [],
     });
   }
@@ -32,7 +35,6 @@ function article(name, titles) {
   if (title) return `https://ja.wikipedia.org/wiki/${encodeURIComponent(title.replace(" ", "_"))}`;
 }
 
-await mkdir("data/raw", { recursive: true });
 const people = await peopleByName(names);
 const titles = await articles([...names.keys()]);
 const index = [];

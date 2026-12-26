@@ -3,7 +3,11 @@ import { expect, it } from "vitest";
 import { text, words } from "../demo/words.js";
 
 it("explains the scope of readings, meanings and crests in English", () => {
-  expect(text("en", "counts")).toBe("Counts are of notable people in Wikidata.");
+  expect(text("en", "counts")).toContain("notable people born in 1868 or later");
+  expect(text("en", "counts")).toContain("recorded in kana on Wikidata");
+  expect(text("en", "counts")).toContain("born before 1868");
+  expect(text("ja", "counts")).toContain("1868年以降");
+  expect(text("ja", "counts")).toContain("1868年より前");
   expect(text("en", "characters")).toBe("What the characters mean");
   expect(text("en", "origin")).toContain("do not tell us where the name comes from");
   expect(text("en", "crests")).toBe("Crests borne by houses of this name");
@@ -12,6 +16,8 @@ it("explains the scope of readings, meanings and crests in English", () => {
 });
 
 it("states gaps in English and Japanese", () => {
+  expect(text("en", "missing")).toBe("No name found. Try another spelling.");
+  expect(text("ja", "missing")).toBe("名字が見つかりませんでした。別の表記でお試しください。");
   expect(text("en", "noCrest")).toBe("No crest is recorded for this name here.");
   expect(text("ja", "noCrest")).toBe("ここにはこの名字の家紋の記録がありません。");
   expect(text("ja", "people")).toBe("1868年より前に生まれた人");
@@ -32,10 +38,14 @@ it("lists every Japanese page string with its English in the review table", () =
 it("credits each source alongside the facts and links to it over HTTPS", () => {
   const page = readFileSync("demo/view.ts", "utf8");
   expect(page).toContain('panel("readings", "Nanori")');
-  expect(page).toContain('panel("characters", "Unihan")');
+  expect(page).toContain('panel("characters", "KANJIDIC2")');
+  expect(page).toContain('part.source === "Unihan"');
   expect(page).toContain('panel("crests", "Kamon Crests")');
   expect(page).toContain('panel("people", "Wikidata")');
   const links = page.match(/https?:\/\/[^"]+/g) ?? [];
-  expect(links).toHaveLength(4);
+  expect(links).toContain("https://www.edrdg.org/wiki/KANJIDIC_Project.html");
+  expect(links).toContain("https://www.edrdg.org/edrdg/licence.html");
+  expect(links).toContain("https://creativecommons.org/licenses/by-sa/4.0/");
+  expect(links).toHaveLength(7);
   for (const link of links) expect(new URL(link).protocol).toBe("https:");
 });

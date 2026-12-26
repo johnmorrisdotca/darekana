@@ -191,6 +191,9 @@ importers:
       '@johnmorrisdotca/dokokana':
         specifier: 0.1.0
         version: 0.1.0(@johnmorrisdotca/nanori@0.5.0)
+      '@johnmorrisdotca/jisho':
+        specifier: 2.14.0
+        version: 2.14.0
       '@johnmorrisdotca/kamon-crests':
         specifier: 1.30.0
         version: 1.30.0
@@ -457,6 +460,10 @@ packages:
         optional: true
       react:
         optional: true
+
+  '@johnmorrisdotca/jisho@2.14.0':
+    resolution: {integrity: sha512-pBQmah3XbB1jNZJT8KiMQh8aYateKihGTWbTTXKwHsMC61Mk8MGEDXVJqD9v+eu+rR4mooKnFAONRjMasmWcaA==}
+    engines: {node: '>=22'}
 
   '@johnmorrisdotca/kamon-crests@1.30.0':
     resolution: {integrity: sha512-bCxpyu1DGrcA8yh+D11w/uI6C68QyumBBbn2DMR5KWp5Haz5MhPzG7+xDjpy1pKJ70jDC53MDLZlK1MOURQLFA==}
@@ -1043,6 +1050,8 @@ snapshots:
   '@johnmorrisdotca/dokokana@0.1.0(@johnmorrisdotca/nanori@0.5.0)':
     optionalDependencies:
       '@johnmorrisdotca/nanori': 0.5.0
+
+  '@johnmorrisdotca/jisho@2.14.0': {}
 
   '@johnmorrisdotca/kamon-crests@1.30.0': {}
 

@@ -7,7 +7,7 @@ export interface Index {
   names: Name[];
 }
 export interface Facts {
-  characters: { char: string; reading: string | null; meaning: string }[];
+  characters: { char: string; reading: string | null; meaning: string; source?: "KANJIDIC2" | "Unihan" }[];
   crests: { id: string; ja: string; reading: string; romaji: string; en: string }[];
   total: number;
   people: {

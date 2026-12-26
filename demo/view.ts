@@ -22,6 +22,9 @@ function link(label: string, url: string) {
 
 const sources = {
   Nanori: "https://www.npmjs.com/package/@johnmorrisdotca/nanori",
+  KANJIDIC2: "https://www.edrdg.org/wiki/KANJIDIC_Project.html",
+  EDRDG: "https://www.edrdg.org/edrdg/licence.html",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
   Unihan: "https://www.unicode.org/reports/tr38/",
   "Kamon Crests": "https://www.npmjs.com/package/@johnmorrisdotca/kamon-crests",
   Wikidata: "https://www.wikidata.org/",
@@ -66,17 +69,22 @@ export function show(name: Name, facts: Facts, lang: Language) {
   }
   identity.append(list, node("p", say("counts"), "note"));
 
-  const characters = panel("characters", "Unihan");
+  const characters = panel("characters", "KANJIDIC2");
   const definitions = node("ul", "", "characters");
   for (const part of facts.characters) {
     const row = node("li");
     const gloss = part.meaning || say(part.char === "々" ? "repeat" : "noMeaning");
-    row.append(japanese(part.char, "kanji"), japanese(part.reading ?? ""), node("span", gloss));
+    const meaning = node("span", gloss);
+    if (part.source === "Unihan") meaning.append(" (", link("Unihan", sources.Unihan), ")");
+    row.append(japanese(part.char, "kanji"), japanese(part.reading ?? ""), meaning);
     definitions.append(row);
   }
   characters.append(definitions);
   if (facts.characters.some((part) => !part.reading)) characters.append(node("p", say("whole"), "note"));
   characters.append(node("p", say("origin"), "note"));
+  const credit = node("p", say("kanjiCredit"), "note");
+  credit.append(" ", link(say("terms"), sources.EDRDG), " · ", link("CC BY-SA 4.0", sources["CC BY-SA 4.0"]));
+  characters.append(credit);
 
   const crests = panel("crests", "Kamon Crests");
   if (facts.crests.length) {
@@ -102,7 +110,6 @@ export function show(name: Name, facts: Facts, lang: Language) {
       node("p", summary.replace("{shown}", String(facts.people.length)).replace("{total}", String(total)), "note"),
     );
     const rows = node("ul", "", "people");
-    rows.tabIndex = 0;
     rows.setAttribute("aria-label", say("people"));
     for (const person of facts.people) {
       const row = node("li");

@@ -24,6 +24,7 @@ const cases = [
   ["Tanka", "田中"],
   ["Tnaka", "田中"],
   ["Sato", "佐藤"],
+  ["SATO", "佐藤"],
   ["Satoo", "佐藤"],
   ["Satō", "佐藤"],
   ["Satoh", "佐藤"],
@@ -40,7 +41,10 @@ const cases = [
   ["Watanbe", "渡辺"],
   ["Nakamra", "中村"],
   ["Takahsi", "高橋"],
+  ["Takahasi", "高橋"],
+  ["Yamamoto ", "山本"],
   ["Tokugwa", "徳川"],
+  ["Tokugaw", "徳川"],
   ["Saitou", "齋藤"],
   ["Saitoh", "斉藤"],
   ["Saito", "斎藤"],
@@ -53,6 +57,8 @@ const cases = [
   ["イノウエ", "井上"],
   ["Kato", "加藤"],
   ["Ito", "伊藤"],
+  ["ito", "伊藤"],
+  ["itoh", "伊藤"],
   ["Yoshida", "吉田"],
   ["Kobayashi", "小林"],
   ["Hashimoto", "橋本"],
@@ -74,11 +80,19 @@ describe("Family name search", () => {
     expect(search("オノ").map(([name]) => name)).toEqual(["小野", "尾野"]);
     expect(search("おおの").map(([name]) => name)).toEqual(["大野", "多"]);
   });
+  it("shows all the spellings of Watanabe and Saito", () => {
+    expect(search("Watanabe").map(([name]) => name)).toEqual(["渡辺", "渡部", "渡邉", "渡邊"]);
+    expect(search("Saito").map(([name]) => name)).toEqual(["斎藤", "斉藤", "齋藤", "齊藤", "西東", "才藤", "西塔", "西藤"]);
+  });
   it("returns just the exact written name", () => {
     expect(search("  大野  ")).toHaveLength(1);
     expect(search("山田").map(([name]) => name)).toEqual(["山田"]);
   });
   it("leaves a blank input empty", () => {
+    expect(search("")).toEqual([]);
     expect(search(" ")).toEqual([]);
+  });
+  it("finds no name for Smith", () => {
+    expect(search("Smith")).toEqual([]);
   });
 });

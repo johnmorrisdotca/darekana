@@ -1,3 +1,4 @@
+import { fold } from "@johnmorrisdotca/dokokana";
 import { toRomaji } from "@johnmorrisdotca/nanori/full";
 import {
   alternateNames,
@@ -78,6 +79,27 @@ function latin(kana) {
     .split(/\s+/)
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
+}
+
+function familyFirst(name, readings) {
+  const words = name?.split(/\s+/);
+  if (words?.length !== 2 || !words.every((word) => /^\p{Script=Latin}[\p{Script=Latin}\p{M}]*$/u.test(word))) {
+    return name;
+  }
+  const [first, last] = words;
+  const spellings = readings.map(([, latin]) => latin);
+  function surname(word) {
+    const lower = word.normalize("NFC").toLowerCase();
+    const exact = spellings.find((spelling) => spelling.toLowerCase() === lower);
+    if (exact) return exact;
+    const key = fold(lower);
+    return spellings.find((spelling) => fold(spelling) === key);
+  }
+  const front = surname(first);
+  const back = surname(last);
+  if (front && !back) return `${front} ${last}`;
+  if (back && !front) return `${back} ${first}`;
+  return name;
 }
 
 function describe(row, jobs, offices, places) {
@@ -169,7 +191,8 @@ export async function peopleByName(names) {
     for (const name of surnames) {
       if (!name) continue;
       if (!byName.has(name)) byName.set(name, []);
-      byName.get(name).push(entry);
+      const en = familyFirst(entry.en, names.get(name).readings);
+      byName.get(name).push({ ...entry, en });
     }
   }
   for (const people of byName.values()) {

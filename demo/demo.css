@@ -88,8 +88,6 @@ ul {
   list-style: none;
 }
 #choices {
-  overflow-y: auto;
-  max-height: min(48vh, 24rem);
   padding: 0 6px 6px;
 }
 :where(#choices) div {
@@ -227,10 +225,6 @@ h3 {
 }
 .people {
   margin-top: 12px;
-  max-height: clamp(18rem, 54vh, 33rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  padding-right: 6px;
 }
 .people li {
   display: grid;
@@ -273,9 +267,6 @@ footer {
 @media (max-width: 760px) {
   #facts {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .people {
-    max-height: 26rem;
   }
 }
 @media (max-width: 530px) {

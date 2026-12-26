@@ -18,8 +18,16 @@ export const words = {
   usual: ["Usual reading", "最も多い読み方"],
   tied: ["Joint most common", "同数で最も多い読み方"],
   count: ["Notable people", "著名人の数"],
-  counts: ["Counts are of notable people in Wikidata.", "人数はウィキデータに載っている著名人の数です。"],
+  counts: [
+    "Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The historical list covers people born before 1868.",
+    "Nanoriは、ウィキデータに名前のかな表記がある1868年以降生まれの著名人を数えます。人物一覧には1868年より前に生まれた人を載せています。",
+  ],
   characters: ["What the characters mean", "漢字の意味"],
+  kanjiCredit: [
+    "KANJIDIC2 belongs to the Electronic Dictionary Research and Development Group (EDRDG).",
+    "KANJIDIC2は電子辞書研究開発グループ（EDRDG）のものです。",
+  ],
+  terms: ["EDRDG terms", "EDRDGの利用条件"],
   origin: [
     "These meanings do not tell us where the name comes from.",
     "漢字の意味だけでは、名字の由来はわかりません。",
@@ -53,8 +61,8 @@ export const words = {
   wikipedia: ["Japanese Wikipedia", "日本語版ウィキペディア"],
   noArticle: ["No article on this name was found.", "この名字の記事は見当たりません。"],
   credits: [
-    "Readings from Nanori. Character meanings from Unihan.",
-    "読み方はNanori、漢字の意味はUnihanによるものです。",
+    "Readings from Nanori. Character meanings from KANJIDIC2 and, where marked, Unihan.",
+    "読み方はNanori、漢字の意味はKANJIDIC2によるものです。Unihanを使った箇所には出典を表示しています。",
   ],
   licence: ["Licences", "ライセンス"],
 } as const;

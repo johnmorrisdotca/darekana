@@ -1,4 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { readKanji } from "@johnmorrisdotca/jisho";
+import { KANJI } from "@johnmorrisdotca/jisho/kanji";
 import { isCrestId } from "@johnmorrisdotca/kamon-crests";
 import { MANIFEST } from "@johnmorrisdotca/kamon-crests/manifest";
 import { getStats } from "@johnmorrisdotca/nanori/full";
@@ -13,6 +16,7 @@ const groups: Record<string, Facts>[] = Array.from(
   (_, i) => read(`data/names/${i}.json`),
 );
 const facts = index.names.map(([name], i) => groups[Math.floor(i / index.groupSize)][name]);
+const byName = new Map(index.names.map(([name], i) => [name, facts[i]]));
 
 it("keeps each Nanori spelling and reading once, most common first", () => {
   const names = findNames("surnames", { limit: getStats().surnames });
@@ -33,6 +37,43 @@ it("loads the right character records for every name", () => {
   for (const [i, [name]] of index.names.entries()) {
     expect(facts[i].characters.map((part) => part.char).join("")).toBe(name);
   }
+});
+
+it("shows wisteria for 藤 and river without boil for 川", () => {
+  const wisteria = byName.get("佐藤")?.characters[1];
+  expect(wisteria).toMatchObject({ char: "藤", meaning: "wisteria", source: "KANJIDIC2" });
+  const river = byName.get("徳川")?.characters[1];
+  expect(river).toMatchObject({ char: "川", source: "KANJIDIC2" });
+  expect(river?.meaning).toContain("river");
+  expect(river?.meaning).not.toContain("boil");
+});
+
+it("takes the first four meanings at most and marks Unihan only for missing entries", () => {
+  const meanings = new Map(readKanji(KANJI).map(({ kanji, meanings }) => [kanji, meanings.slice(0, 4).join(", ")]));
+  const xml = gunzipSync(readFileSync("data/raw/kanjidic2.xml.gz")).toString("utf8");
+  const characters = new Map(facts.flatMap((f) => f.characters.map((part) => [part.char, part] as const)));
+  for (const [char, part] of characters) {
+    if (meanings.has(char)) expect(part).toMatchObject({ meaning: meanings.get(char), source: "KANJIDIC2" });
+    if (part.source === "Unihan") expect(xml).not.toContain(`<literal>${char}</literal>`);
+  }
+  expect(characters.get("齋")?.meaning).toBe("Buddhist food, room, religious purification, worship");
+  expect(characters.get("栁")).toMatchObject({ meaning: "", source: "KANJIDIC2" });
+  expect(characters.get("髙")).toMatchObject({ meaning: "high, tall, lofty, elevated", source: "Unihan" });
+});
+
+it("puts the family name first and uses the page’s spelling for two Latin words", () => {
+  const names = (name: string) => byName.get(name)?.people.map((p) => p.en);
+  expect(names("佐藤")).toEqual(expect.arrayContaining(["Satō Nobuhiro", "Satō Aimaro", "Satō Tadashi"]));
+  expect(names("佐藤")).not.toContain("Aimaro Satō");
+  expect(names("伊藤")).toContain("Itō Kashitaro");
+  expect(names("斎藤")).toContain("Saitō Tomonobu");
+  expect(names("大野")).toContain("Ōno Kamesaburō");
+  expect(names("松浦")).toContain("Matsura Akira");
+});
+
+it("keeps names with other word counts or no matching family name as recorded", () => {
+  expect(byName.get("大野")?.people.map((p) => p.en)).toContain("Ohno no Mataka");
+  expect(byName.get("長谷川")?.people.map((p) => p.en)).toEqual(expect.arrayContaining(["Futabatei Shimei", "Kakugyō"]));
 });
 
 it("uses only recorded associations with valid Kamon Crests ids", () => {

@@ -20,8 +20,10 @@ The placeholders {shown} and {total} stand for counts. The page also shows names
 | 最も多い読み方 | Usual reading |
 | 同数で最も多い読み方 | Joint most common |
 | 著名人の数 | Notable people |
-| 人数はウィキデータに載っている著名人の数です。 | Counts are of notable people in Wikidata. |
+| Nanoriは、ウィキデータに名前のかな表記がある1868年以降生まれの著名人を数えます。人物一覧には1868年より前に生まれた人を載せています。 | Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The historical list covers people born before 1868. |
 | 漢字の意味 | What the characters mean |
+| KANJIDIC2は電子辞書研究開発グループ（EDRDG）のものです。 | KANJIDIC2 belongs to the Electronic Dictionary Research and Development Group (EDRDG). |
+| EDRDGの利用条件 | EDRDG terms |
 | 漢字の意味だけでは、名字の由来はわかりません。 | These meanings do not tell us where the name comes from. |
 | 名字全体で読みます | Read as a whole |
 | 前の漢字を繰り返します | Repeats the previous character |
@@ -42,7 +44,7 @@ The placeholders {shown} and {total} stand for counts. The page also shows names
 | この名字について | About this name |
 | 日本語版ウィキペディア | Japanese Wikipedia |
 | この名字の記事は見当たりません。 | No article on this name was found. |
-| 読み方はNanori、漢字の意味はUnihanによるものです。 | Readings from Nanori. Character meanings from Unihan. |
+| 読み方はNanori、漢字の意味はKANJIDIC2によるものです。Unihanを使った箇所には出典を表示しています。 | Readings from Nanori. Character meanings from KANJIDIC2 and, where marked, Unihan. |
 | ライセンス | Licences |
 
 ## Shared controls

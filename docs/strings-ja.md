@@ -1,0 +1,59 @@
+# Japanese text on the page
+
+The placeholders {shown} and {total} stand for counts. The page also shows names, readings and short descriptions from the data. The language and theme controls come from Kazoku UI.
+
+| Japanese | English |
+| --- | --- |
+| 誰かな・日本の名字 | Darekana · Japanese family names |
+| 「誰かな」は、相手が誰かを知りたいときの言葉です。 | “I wonder who it is” |
+| サイト | Site |
+| テーマ | Theme |
+| 日本の名字 | Japanese family name |
+| 漢字、かな、ローマ字で入力してください | Enter kanji, kana or Latin letters |
+| 検索 | Search |
+| 検索欄を空にする | Clear search |
+| 名字を選んでください | Choose a name |
+| 読み込んでいます… | Loading… |
+| データを読み込めませんでした。ページを再読み込みしてください。 | The data could not be loaded. Please reload the page. |
+| 名字が見つかりませんでした。別の表記でお試しください。 | No name found. Try another spelling. |
+| 読み方 | Readings |
+| 最も多い読み方 | Usual reading |
+| 同数で最も多い読み方 | Joint most common |
+| 著名人の数 | Notable people |
+| 人数はウィキデータに載っている著名人の数です。 | Counts are of notable people in Wikidata. |
+| 漢字の意味 | What the characters mean |
+| 漢字の意味だけでは、名字の由来はわかりません。 | These meanings do not tell us where the name comes from. |
+| 名字全体で読みます | Read as a whole |
+| 前の漢字を繰り返します | Repeats the previous character |
+| ここには意味の記録がありません。 | No meaning is recorded here. |
+| この名字の家が使った家紋 | Crests borne by houses of this name |
+| 今もこの名字の家が同じ家紋を使っているとは限りません。 | A family with this name today may use a different crest or none at all. |
+| ここにはこの名字の家紋の記録がありません。 | No crest is recorded for this name here. |
+| 1868年より前に生まれた人 | People born before 1868 |
+| ここにはこの名字で1868年より前に生まれた人の記録がありません。 | No one born before 1868 is recorded here for this name. |
+| {total}人のうち、掲載サイトの多い順に{shown}人を表示しています。 | Showing {shown} of {total} people, most widely covered first. |
+| {total}人を掲載サイトの多い順に表示しています。 | {total} people, most widely covered first. |
+| 1人 | 1 person |
+| 没年不明 | Death year unknown |
+| または |  or  |
+| ここには人物の説明がありません。 | No description is recorded here. |
+| ここにはローマ字表記の記録がありません。 | No Latin spelling is recorded here. |
+| ここには日本語表記の記録がありません。 | No Japanese spelling is recorded here. |
+| この名字について | About this name |
+| 日本語版ウィキペディア | Japanese Wikipedia |
+| この名字の記事は見当たりません。 | No article on this name was found. |
+| 読み方はNanori、漢字の意味はUnihanによるものです。 | Readings from Nanori. Character meanings from Unihan. |
+| ライセンス | Licences |
+
+## Shared controls
+
+| Japanese | English |
+| --- | --- |
+| 日本語 | Japanese |
+| 言語 | Language |
+| メニュー | Menu |
+| 閉じる | Close |
+| テーマ | Colour theme |
+| ライト | Light |
+| ダーク | Dark |
+| 自動 | Auto |

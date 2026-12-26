@@ -1,0 +1,7 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "files": {
+    "includes": ["**", "!site", "!data", "!test-results", "!playwright-report", "!coverage", "!.tmp", "!**/*.md"]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 }
+}

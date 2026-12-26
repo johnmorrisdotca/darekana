@@ -1,0 +1,7 @@
+node_modules/
+site/
+test-results/
+playwright-report/
+data/raw/
+REPORT.md
+.DS_Store

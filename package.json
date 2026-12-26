@@ -1,0 +1,35 @@
+{
+  "name": "darekana",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Look up Japanese family names, their readings, characters, crests and historical bearers. 日本の名字の読み方、漢字の意味、家紋、歴史上の人物を調べます。",
+  "license": "MIT",
+  "author": "John Morris",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "node scripts/data.mjs",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "site": "node scripts/site.mjs && kazoku-family-css site",
+    "dev": "pnpm site && node scripts/dev.mjs 9575",
+    "test:browser": "pnpm site && playwright test",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm site"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/dokokana": "0.1.0",
+    "@johnmorrisdotca/kamon-crests": "1.30.0",
+    "@johnmorrisdotca/kazoku-ui": "1.23.0",
+    "@johnmorrisdotca/nanori": "0.5.0",
+    "@playwright/test": "1.64.0",
+    "@types/node": "24.19.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@10.34.10"
+}

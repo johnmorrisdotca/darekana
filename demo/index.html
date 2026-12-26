@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darekana · Japanese family names</title>
+  <meta name="description" content="Look up a Japanese family name by its spelling. See its readings, character meanings, crests and historical bearers.">
+  <link rel="stylesheet" href="family.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Darekana<span lang="ja">誰かな</span></h1>
+      <p class="name" data-say="name">“I wonder who it is”</p>
+    </div>
+    <nav aria-label="Site" data-label="site">
+      <kazoku-language-picker languages="en ja" address storage="darekana.lang"></kazoku-language-picker>
+      <kazoku-menu which="menu" class="fam-menu">
+        <div class="fam-menu-row">
+          <span class="fam-menu-label" data-say="theme">Theme</span>
+          <kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch>
+        </div>
+      </kazoku-menu>
+    </nav>
+  </header>
+  <search>
+    <form id="search">
+      <label for="query" data-say="label">Japanese family name</label>
+      <div class="controls">
+        <div class="field">
+          <input class="fam-field" id="query" type="text" role="combobox" aria-autocomplete="list"
+            aria-controls="choices" aria-expanded="false" autocomplete="off" autocapitalize="off"
+            spellcheck="false" enterkeyhint="search" placeholder="Enter kanji, kana or Latin letters">
+          <button id="clear" type="button" data-label="clear" aria-label="Clear search" hidden>×</button>
+        </div>
+        <button class="fam-button" type="submit" data-primary="true" data-say="search">Search</button>
+      </div>
+      <div id="suggestions" hidden>
+        <div class="choice-heading">
+          <strong data-say="choose">Choose a name</strong>
+          <span data-say="count">Notable people</span>
+        </div>
+        <div role="listbox" id="choices" data-label="choose" aria-label="Choose a name"></div>
+      </div>
+    </form>
+  </search>
+  <p role="status" id="status" data-say="loading">Loading…</p>
+  <article id="facts"></article>
+  <footer>
+    <span data-say="credits">Readings from Nanori. Character meanings from Unihan.</span>
+    <a href="licences.txt" data-say="licence">Licences</a>
+  </footer>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

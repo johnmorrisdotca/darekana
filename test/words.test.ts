@@ -19,7 +19,7 @@ it("states gaps in English and Japanese", () => {
   expect(text("en", "missing")).toBe("No name found. Try another spelling.");
   expect(text("ja", "missing")).toBe("名字が見つかりませんでした。別の表記でお試しください。");
   expect(text("en", "noCrest")).toBe("No crest is recorded for this name here.");
-  expect(text("ja", "noCrest")).toBe("ここにはこの名字の家紋の記録がありません。");
+  expect(text("ja", "noCrest")).toBe("この名字の家が使った家紋の記録は、ここにはありません。");
   expect(text("ja", "people")).toBe("1868年より前に生まれた人");
   for (const key of ["noMeaning", "noPeople", "noArticle", "noDescription", "noLatin", "noJapanese"] as const) {
     expect(text("en", key)).toMatch(/^No /);

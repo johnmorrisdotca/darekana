@@ -20,7 +20,7 @@ The placeholders {shown} and {total} stand for counts. The page also shows names
 | 最も多い読み方 | Usual reading |
 | 同数で最も多い読み方 | Joint most common |
 | 著名人の数 | Notable people |
-| Nanoriは、ウィキデータに名前のかな表記がある1868年以降生まれの著名人を数えます。人物一覧には1868年より前に生まれた人を載せています。 | Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The historical list covers people born before 1868. |
+| Nanoriは、1868年以降に生まれた著名人のうち、ウィキデータに名前がかなで記録されている人を数えます。人物一覧には1868年より前に生まれた人を載せています。 | Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The historical list covers people born before 1868. |
 | 漢字の意味 | What the characters mean |
 | KANJIDIC2は電子辞書研究開発グループ（EDRDG）のものです。 | KANJIDIC2 belongs to the Electronic Dictionary Research and Development Group (EDRDG). |
 | EDRDGの利用条件 | EDRDG terms |
@@ -29,10 +29,10 @@ The placeholders {shown} and {total} stand for counts. The page also shows names
 | 前の漢字を繰り返します | Repeats the previous character |
 | ここには意味の記録がありません。 | No meaning is recorded here. |
 | この名字の家が使った家紋 | Crests borne by houses of this name |
-| 今もこの名字の家が同じ家紋を使っているとは限りません。 | A family with this name today may use a different crest or none at all. |
-| ここにはこの名字の家紋の記録がありません。 | No crest is recorded for this name here. |
+| 現在、同じ名字の家でも、別の家紋を使っている場合や、家紋を使っていない場合があります。 | A family with this name today may use a different crest or none at all. |
+| この名字の家が使った家紋の記録は、ここにはありません。 | No crest is recorded for this name here. |
 | 1868年より前に生まれた人 | People born before 1868 |
-| ここにはこの名字で1868年より前に生まれた人の記録がありません。 | No one born before 1868 is recorded here for this name. |
+| ここには、この名字を持ち、1868年より前に生まれた人の記録がありません。 | No one born before 1868 is recorded here for this name. |
 | {total}人のうち、掲載サイトの多い順に{shown}人を表示しています。 | Showing {shown} of {total} people, most widely covered first. |
 | {total}人を掲載サイトの多い順に表示しています。 | {total} people, most widely covered first. |
 | 1人 | 1 person |

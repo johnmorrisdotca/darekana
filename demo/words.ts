@@ -20,7 +20,7 @@ export const words = {
   count: ["Notable people", "著名人の数"],
   counts: [
     "Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The historical list covers people born before 1868.",
-    "Nanoriは、ウィキデータに名前のかな表記がある1868年以降生まれの著名人を数えます。人物一覧には1868年より前に生まれた人を載せています。",
+    "Nanoriは、1868年以降に生まれた著名人のうち、ウィキデータに名前がかなで記録されている人を数えます。人物一覧には1868年より前に生まれた人を載せています。",
   ],
   characters: ["What the characters mean", "漢字の意味"],
   kanjiCredit: [
@@ -38,13 +38,13 @@ export const words = {
   crests: ["Crests borne by houses of this name", "この名字の家が使った家紋"],
   crestNote: [
     "A family with this name today may use a different crest or none at all.",
-    "今もこの名字の家が同じ家紋を使っているとは限りません。",
+    "現在、同じ名字の家でも、別の家紋を使っている場合や、家紋を使っていない場合があります。",
   ],
-  noCrest: ["No crest is recorded for this name here.", "ここにはこの名字の家紋の記録がありません。"],
+  noCrest: ["No crest is recorded for this name here.", "この名字の家が使った家紋の記録は、ここにはありません。"],
   people: ["People born before 1868", "1868年より前に生まれた人"],
   noPeople: [
     "No one born before 1868 is recorded here for this name.",
-    "ここにはこの名字で1868年より前に生まれた人の記録がありません。",
+    "ここには、この名字を持ち、1868年より前に生まれた人の記録がありません。",
   ],
   shown: [
     "Showing {shown} of {total} people, most widely covered first.",

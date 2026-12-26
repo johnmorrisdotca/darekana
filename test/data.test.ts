@@ -45,11 +45,12 @@ it("shows wisteria for 藤 and river without boil for 川", () => {
   const river = byName.get("徳川")?.characters[1];
   expect(river).toMatchObject({ char: "川", source: "KANJIDIC2" });
   expect(river?.meaning).toContain("river");
-  expect(river?.meaning).not.toContain("boil");
+  expect(river?.meaning).not.toMatch(/boil|radical/);
 });
 
 it("takes the first four meanings at most and marks Unihan only for missing entries", () => {
-  const meanings = new Map(readKanji(KANJI).map(({ kanji, meanings }) => [kanji, meanings.slice(0, 4).join(", ")]));
+  const words = (all: readonly string[]) => all.filter((text) => !/radical \(no/.test(text));
+  const meanings = new Map(readKanji(KANJI).map((k) => [k.kanji, words(k.meanings).slice(0, 4).join(", ")]));
   const xml = gunzipSync(readFileSync("data/raw/kanjidic2.xml.gz")).toString("utf8");
   const characters = new Map(facts.flatMap((f) => f.characters.map((part) => [part.char, part] as const)));
   for (const [char, part] of characters) {

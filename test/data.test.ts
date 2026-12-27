@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import { readKanji } from "@johnmorrisdotca/jisho";
 import { KANJI } from "@johnmorrisdotca/jisho/kanji";
@@ -8,6 +8,9 @@ import { getStats } from "@johnmorrisdotca/nanori/full";
 import { findNames } from "@johnmorrisdotca/nanori/tags";
 import { expect, it } from "vitest";
 import type { Facts, Index } from "../demo/search.js";
+
+// The downloaded sources (39 MB) are not in the repository. Tests that compare the data with them run after `pnpm data`.
+const withSources = it.skipIf(!existsSync("data/raw"));
 
 const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
 const index: Index = read("data/index.json");
@@ -48,7 +51,7 @@ it("shows wisteria for 藤 and river without boil for 川", () => {
   expect(river?.meaning).not.toMatch(/boil|radical/);
 });
 
-it("takes the first four meanings at most and marks Unihan only for missing entries", () => {
+withSources("takes the first four meanings at most and marks Unihan only for missing entries", () => {
   const words = (all: readonly string[]) => all.filter((text) => !/radical \(no/.test(text));
   const meanings = new Map(readKanji(KANJI).map((k) => [k.kanji, words(k.meanings).slice(0, 4).join(", ")]));
   const xml = gunzipSync(readFileSync("data/raw/kanjidic2.xml.gz")).toString("utf8");
@@ -89,7 +92,7 @@ it("uses only recorded associations with valid Kamon Crests ids", () => {
   }
 });
 
-it("shows up to 12 distinct people per name, most widely covered first, all born before 1868", () => {
+withSources("shows up to 12 distinct people per name, most widely covered first, all born before 1868", () => {
   expect(facts.some((f) => f.total > 12)).toBe(true);
   const later = new Set(
     read("data/raw/later-dates.json").results.bindings.map((r: { person: { value: string } }) =>
@@ -109,7 +112,7 @@ it("shows up to 12 distinct people per name, most widely covered first, all born
   }
 });
 
-it("links only to verified Japanese Wikipedia surname articles over HTTPS", () => {
+withSources("links only to verified Japanese Wikipedia surname articles over HTTPS", () => {
   const titles = new Set<string>();
   for (const file of readdirSync("data/raw")) {
     if (/^(pages-[0-9]|articles-\d+)\.json$/.test(file)) {

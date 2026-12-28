@@ -21,8 +21,8 @@ importers:
         specifier: 1.30.0
         version: 1.30.0
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^2.0.0
-        version: 2.0.0(esbuild@0.28.2)(typescript@5.9.3)
+        specifier: ^2.1.0
+        version: 2.1.0(esbuild@0.28.2)(typescript@5.9.3)
       '@johnmorrisdotca/nanori':
         specifier: 0.5.0
         version: 0.5.0
@@ -292,14 +292,17 @@ packages:
     resolution: {integrity: sha512-bCxpyu1DGrcA8yh+D11w/uI6C68QyumBBbn2DMR5KWp5Haz5MhPzG7+xDjpy1pKJ70jDC53MDLZlK1MOURQLFA==}
     engines: {node: '>=24'}
 
-  '@johnmorrisdotca/kazoku-ui@2.0.0':
-    resolution: {integrity: sha512-vIiR+NqGsUe6gJd/YLtqQOM1pM54vnVb+vEtYxuIkI3KWyufnao9Ig0zXCSajHwPAFkkES7TCVdPpydeMcG1PA==}
+  '@johnmorrisdotca/kazoku-ui@2.1.0':
+    resolution: {integrity: sha512-9AwGB5HaDMk/atwtu2oyKV5HO9sJmYwAXxAulfrR/NZ5JbB9v/Xn5Dpyekbrxil8qaxB20D0y1G5wa7xuk+HQA==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       esbuild: '>=0.25.0'
       marked: '>=15.0.0'
       pagefind: '>=1.0.0'
+      radix-ui: '>=1.6.0'
+      react: '>=19.0.0'
+      react-dom: '>=19.0.0'
       three: '>=0.160.0'
       typescript: '>=5.0.0'
     peerDependenciesMeta:
@@ -308,6 +311,12 @@ packages:
       marked:
         optional: true
       pagefind:
+        optional: true
+      radix-ui:
+        optional: true
+      react:
+        optional: true
+      react-dom:
         optional: true
       three:
         optional: true
@@ -878,7 +887,7 @@ snapshots:
 
   '@johnmorrisdotca/kamon-crests@1.30.0': {}
 
-  '@johnmorrisdotca/kazoku-ui@2.0.0(esbuild@0.28.2)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@2.1.0(esbuild@0.28.2)(typescript@5.9.3)':
     dependencies:
       '@johnmorrisdotca/ludishtein': 1.1.0
     optionalDependencies:

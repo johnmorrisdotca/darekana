@@ -1,9 +1,11 @@
 import "@johnmorrisdotca/kazoku-ui/language-picker/define";
 import "@johnmorrisdotca/kazoku-ui/menu/define";
 import "@johnmorrisdotca/kazoku-ui/theme-switch/define";
-import { type Facts, type Index, type Name, nameSearch } from "./search.js";
-import { choice, show } from "./view.js";
-import { type Key, type Language, text } from "./words.js";
+import { count, type Facts, type Index, type Name, nameSearch } from "./search.js";
+import { choice, node, show } from "./view.js";
+import { type Key, type Language, text, words } from "./words.js";
+
+declare const familyLanguage: (page: { id: string; words: object; onChange: () => void }) => void;
 
 function element<T extends HTMLElement>(id: string) {
   const found = document.getElementById(id);
@@ -34,9 +36,6 @@ function announce(key?: Key) {
 }
 
 function render() {
-  for (const element of document.querySelectorAll<HTMLElement>("[data-say]")) {
-    element.textContent = say(element.dataset.say as Key);
-  }
   for (const element of document.querySelectorAll<HTMLElement>("[data-label]")) {
     element.setAttribute("aria-label", say(element.dataset.label as Key));
   }
@@ -44,7 +43,57 @@ function render() {
   announce(message);
   document.title = current ? `${current.name[0]} · ${say("title")}` : say("title");
   if (current) result.replaceChildren(...show(current.name, current.facts, language()));
+  browse();
 }
+
+// Every name, the most notable people first, by the first sound of its usual reading.
+const ROWS = ["あいうえおゔ", "かきくけこがぎぐげご", "さしすせそざじずぜぞ", "たちつてとだぢづでど", "なにぬねの", "はひふへほばびぶべぼぱぴぷぺぽ", "まみむめも", "やゆよ", "らりるれろ", "わゐゑを"];
+const STEP = 60;
+let everyName: Name[] = [];
+let row = "";
+let shown = STEP;
+function browse() {
+  const buttons = ["", ...ROWS].map((sounds) => {
+    const button = node("button", sounds ? sounds[0] : say("all"));
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(sounds === row));
+    button.addEventListener("click", () => {
+      row = sounds;
+      shown = STEP;
+      browse();
+      element("rows").querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
+    });
+    return button;
+  });
+  element("rows").replaceChildren(...buttons);
+  const names = everyName.filter(([, readings]) => !row || row.includes(readings[0][0][0]));
+  const items = names.slice(0, shown).map((name) => {
+    const link = node("a", "", "family-name");
+    link.href = `?name=${encodeURIComponent(name[0])}`;
+    const kanji = node("span", name[0], "spelling");
+    kanji.lang = "ja";
+    link.append(kanji, node("span", name[1][0][1]));
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      element("tab-lookup").click();
+      void select(name, false);
+      scrollTo({ top: 0 });
+    });
+    const item = node("li");
+    item.append(link);
+    return item;
+  });
+  element("names").replaceChildren(...items);
+  element("more-names").hidden = shown >= names.length;
+  element("names-count").textContent = say("namesShown")
+    .replace("{shown}", Math.min(shown, names.length).toLocaleString())
+    .replace("{total}", names.length.toLocaleString());
+}
+element("more-names").addEventListener("click", () => {
+  shown += STEP;
+  browse();
+});
 
 async function load<T>(url: string): Promise<T> {
   const response = await fetch(url);
@@ -122,6 +171,7 @@ async function select(name: Name, push: boolean) {
 
 function restore() {
   const name = new URL(location.href).searchParams.get("name") ?? "佐藤";
+  if (current?.name[0] === name) return;
   const entry = search.byName.get(name);
   if (entry) {
     void select(entry.name, false);
@@ -176,10 +226,14 @@ form.addEventListener("focusout", (event) => {
 document.addEventListener("pointerdown", (event) => {
   if (!form.contains(event.target as Node)) close();
 });
-new MutationObserver(render).observe(document.documentElement, { attributeFilter: ["lang"] });
+const table = (lang: Language) => Object.fromEntries(Object.keys(words).map((key) => [key, text(lang, key as Key)]));
+familyLanguage({ id: "darekana", words: { en: table("en"), ja: table("ja") }, onChange: render });
 render();
 try {
-  search = nameSearch(await load<Index>("data/index.json"));
+  const index = await load<Index>("data/index.json");
+  search = nameSearch(index);
+  everyName = [...index.names].sort((a, b) => count(b) - count(a));
+  browse();
   window.addEventListener("popstate", restore);
   restore();
 } catch {

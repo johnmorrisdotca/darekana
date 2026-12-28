@@ -7,13 +7,14 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@johnmorrisdotca/dokokana':
+        specifier: 0.1.0
+        version: 0.1.0(@johnmorrisdotca/nanori@0.5.0)
     devDependencies:
       '@biomejs/biome':
         specifier: 2.6.10
         version: 2.6.10
-      '@johnmorrisdotca/dokokana':
-        specifier: 0.1.0
-        version: 0.1.0(@johnmorrisdotca/nanori@0.5.0)
       '@johnmorrisdotca/jisho':
         specifier: 2.14.0
         version: 2.14.0

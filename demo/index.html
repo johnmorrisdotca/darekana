@@ -1,30 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Darekana · Japanese family names</title>
-  <meta name="description" content="Look up a Japanese family name by its spelling. See its readings, character meanings, crests and historical bearers.">
+  <!--family:head-->
   <link rel="stylesheet" href="family.css">
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
 <main>
-  <header>
-    <div>
-      <h1>Darekana<span lang="ja">誰かな</span></h1>
-      <p class="name" data-say="name">“I wonder who it is”</p>
-    </div>
-    <nav aria-label="Site" data-label="site">
-      <kazoku-language-picker languages="en ja" address storage="darekana.lang"></kazoku-language-picker>
-      <kazoku-menu which="menu" class="fam-menu">
-        <div class="fam-menu-row">
-          <span class="fam-menu-label" data-say="theme">Theme</span>
-          <kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch>
-        </div>
-      </kazoku-menu>
-    </nav>
-  </header>
+  <!--family:header-->
+  <!--family:tabs-->
+  <!--tab:lookup-->
   <search>
     <form id="search">
       <label for="query" data-say="label">Japanese family name</label>
@@ -48,11 +33,32 @@
   </search>
   <p role="status" id="status" data-say="loading">Loading…</p>
   <article id="facts"></article>
-  <footer>
-    <span data-say="credits">Readings from Nanori. Character meanings from KANJIDIC2 and, where marked, Unihan.</span>
-    <a href="licences.txt" data-say="licence">Licences</a>
-  </footer>
+  <!--tab:browse-->
+  <div class="fam-panel">
+    <fieldset class="fam-seg rows" id="rows" data-say-label="rows"></fieldset>
+    <ul class="names" id="names" data-testid="names"></ul>
+    <div class="fam-actions"><button type="button" class="fam-button" id="more-names" data-say="moreNames"></button> <span class="fam-muted" id="names-count" role="status"></span></div>
+  </div>
+  <!--tab:works-->
+  <h2 data-text-en="Where the facts come from" data-text-ja="情報の出典">Where the facts come from</h2>
+  <dl class="fam-facts">
+    <div><dt data-text-en="Names and readings" data-text-ja="名字と読み方">Names and readings</dt><dd data-text-en="Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The reading with the most people comes first." data-text-ja="Nanoriは、1868年以降に生まれた著名人のうち、ウィキデータに名前がかなで記録されている人を数えます。人数の多い読み方から順に並べています。">Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The reading with the most people comes first.</dd></div>
+    <div><dt data-text-en="What the characters mean" data-text-ja="漢字の意味">What the characters mean</dt><dd data-text-en="Up to four English meanings for each kanji, from KANJIDIC2. A meaning from Unihan is marked." data-text-ja="KANJIDIC2から、漢字ごとに英語の意味を4つまで載せています。Unihanから取った意味には、その旨を示しています。">Up to four English meanings for each kanji, from KANJIDIC2. A meaning from Unihan is marked.</dd></div>
+    <div><dt data-text-en="Crests" data-text-ja="家紋">Crests</dt><dd data-text-en="Kamon Crests records which houses bore each crest." data-text-ja="どの家がどの家紋を使ったかは、Kamon Crestsの記録によるものです。">Kamon Crests records which houses bore each crest.</dd></div>
+    <div><dt data-text-en="People" data-text-ja="人物">People</dt><dd data-text-en="Wikidata lists people with Japanese citizenship who were born before 1868. Each name shows up to 12, the most widely covered first." data-text-ja="ウィキデータに日本国籍の人として載っている、1868年より前に生まれた人です。掲載サイトの多い順に、名字ごとに12人まで表示します。">Wikidata lists people with Japanese citizenship who were born before 1868. Each name shows up to 12, the most widely covered first.</dd></div>
+    <div><dt data-text-en="Articles" data-text-ja="記事">Articles</dt><dd data-text-en="A link to the Japanese Wikipedia article on the name, where there is one." data-text-ja="その名字についての記事が日本語版ウィキペディアにあれば、リンクを付けています。">A link to the Japanese Wikipedia article on the name, where there is one.</dd></div>
+  </dl>
+  <h2 data-text-en="What it cannot tell you" data-text-ja="わからないこと">What it cannot tell you</h2>
+  <p data-text-en="It does not know how many people have a name, where your family came from or which crest it used. The meanings of the characters do not explain where a name came from, and people who share a name are not always related." data-text-ja="その名字の人が何人いるか、ご自分の家がどこから来たのか、どの家紋を使っていたのかはわかりません。漢字の意味だけでは、名字の由来はわかりません。同じ名字でも、親戚とは限りません。">It does not know how many people have a name, where your family came from or which crest it used. The meanings of the characters do not explain where a name came from, and people who share a name are not always related.</p>
+  <!--tab:use-->
+  <h2 data-text-en="Link to a name" data-text-ja="名字へのリンク">Link to a name</h2>
+  <p data-text-en="The address holds the name, so you can share the page you are looking at." data-text-ja="URLに名字が入るので、見ているページをそのまま共有できます。">The address holds the name, so you can share the page you are looking at.</p>
+  <p class="fam-install"><code>https://johnmorrisdotca.github.io/darekana/?name=大野</code><button type="button" class="fam-button" data-family-copy="https://johnmorrisdotca.github.io/darekana/?name=大野" data-text-en="Copy" data-text-ja="コピー">Copy</button></p>
+  <!--/family:tabs-->
+  <!--family:unreviewed-->
+  <!--family:footer-->
 </main>
+<!--family:script-->
 <script type="module" src="demo.js"></script>
 </body>
 </html>

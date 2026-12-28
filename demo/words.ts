@@ -1,8 +1,16 @@
 export const words = {
   title: ["Darekana · Japanese family names", "誰かな・日本の名字"],
-  name: ["“I wonder who it is”", "「誰かな」は、相手が誰かを知りたいときの言葉です。"],
-  site: ["Site", "サイト"],
-  theme: ["Theme", "テーマ"],
+  pitch: [
+    "Look up a Japanese family name: how it is read, what its characters mean, its crests and its people.",
+    "日本の名字の読み方、漢字の意味、家紋、その名字の歴史上の人物を調べます。",
+  ],
+  name: ["The name means “I wonder who it is”.", "名前の「誰かな」は、「あの人は誰だろう」という意味です。"],
+  nameLink: ["The name", "名前の由来"],
+  foot: ["Every fact has its source beside it.", "どの情報にも、出典を添えています。"],
+  rows: ["First sound of the name", "名字の最初の音"],
+  all: ["All", "すべて"],
+  moreNames: ["Show more", "もっと見る"],
+  namesShown: ["{shown} of {total} names, the most notable people first", "{total}件のうち{shown}件を、著名人の多い順に表示しています"],
   label: ["Japanese family name", "日本の名字"],
   placeholder: ["Enter kanji, kana or Latin letters", "漢字、かな、ローマ字で入力してください"],
   search: ["Search", "検索"],
@@ -60,11 +68,6 @@ export const words = {
   article: ["About this name", "この名字について"],
   wikipedia: ["Japanese Wikipedia", "日本語版ウィキペディア"],
   noArticle: ["No article on this name was found.", "この名字の記事は見当たりません。"],
-  credits: [
-    "Readings from Nanori. Character meanings from KANJIDIC2 and, where marked, Unihan.",
-    "読み方はNanori、漢字の意味はKANJIDIC2によるものです。Unihanを使った箇所には出典を表示しています。",
-  ],
-  licence: ["Licences", "ライセンス"],
 } as const;
 
 export type Language = "en" | "ja";

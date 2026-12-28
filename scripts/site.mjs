@@ -1,10 +1,46 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import process from "node:process";
+import {
+  FAMILY_SCRIPT,
+  familyFooter,
+  familyHead,
+  familyHeader,
+  familyUnreviewed,
+  withFamilyTabs,
+} from "@johnmorrisdotca/kazoku-ui/family-template";
 import { build } from "esbuild";
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site/crests", { recursive: true });
 mkdirSync("site/data");
-for (const file of ["index.html", "demo.css"]) cpSync(`demo/${file}`, `site/${file}`);
+cpSync("demo/demo.css", "site/demo.css");
+const id = "darekana";
+const cards = process.env.FAMILY_CARDS;
+const parts = {
+  head: familyHead({
+    id,
+    title: "Darekana · Japanese family names",
+    description:
+      "Look up a Japanese family name by its spelling. See its readings, character meanings, crests and historical bearers.",
+  }),
+  header: familyHeader({ id }),
+  unreviewed: familyUnreviewed({ id }),
+  footer: familyFooter({
+    id,
+    credits: "Readings from Nanori. Character meanings from KANJIDIC2 and, where marked, Unihan.",
+    creditsJa: "読み方はNanori、漢字の意味はKANJIDIC2によるものです。Unihanを使った箇所には出典を表示しています。",
+    creditsHref: "licences.txt",
+    cards,
+  }),
+  script: `<script>${FAMILY_SCRIPT}</script>`,
+};
+writeFileSync(
+  "site/index.html",
+  withFamilyTabs(
+    readFileSync("demo/index.html", "utf8").replace(/<!--family:([a-z]+)-->/g, (whole, key) => parts[key] ?? whole),
+    { id, docs: null, cards },
+  ),
+);
 for (const file of ["index.json", "names"]) cpSync(`data/${file}`, `site/data/${file}`, { recursive: true });
 const packages = "node_modules/@johnmorrisdotca/";
 const ids = new Set();

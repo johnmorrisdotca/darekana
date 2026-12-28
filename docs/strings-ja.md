@@ -5,9 +5,14 @@ The placeholders {shown} and {total} stand for counts. The page also shows names
 | Japanese | English |
 | --- | --- |
 | 誰かな・日本の名字 | Darekana · Japanese family names |
-| 「誰かな」は、相手が誰かを知りたいときの言葉です。 | “I wonder who it is” |
-| サイト | Site |
-| テーマ | Theme |
+| 日本の名字の読み方、漢字の意味、家紋、その名字の歴史上の人物を調べます。 | Look up a Japanese family name: how it is read, what its characters mean, its crests and its people. |
+| 名前の「誰かな」は、「あの人は誰だろう」という意味です。 | The name means “I wonder who it is”. |
+| 名前の由来 | The name |
+| どの情報にも、出典を添えています。 | Every fact has its source beside it. |
+| 名字の最初の音 | First sound of the name |
+| すべて | All |
+| もっと見る | Show more |
+| {total}件のうち{shown}件を、著名人の多い順に表示しています | {shown} of {total} names, the most notable people first |
 | 日本の名字 | Japanese family name |
 | 漢字、かな、ローマ字で入力してください | Enter kanji, kana or Latin letters |
 | 検索 | Search |
@@ -59,3 +64,13 @@ The placeholders {shown} and {total} stand for counts. The page also shows names
 | ライト | Light |
 | ダーク | Dark |
 | 自動 | Auto |
+| 名字と読み方 | Names and readings |
+| Nanoriは、1868年以降に生まれた著名人のうち、ウィキデータに名前がかなで記録されている人を数えます。人数の多い読み方から順に並べています。 | Nanori counts notable people born in 1868 or later whose names are recorded in kana on Wikidata. The reading with the most people comes first. |
+| 漢字の意味 | What the characters mean |
+| KANJIDIC2から、漢字ごとに英語の意味を4つまで載せています。Unihanから取った意味には、その旨を示しています。 | Up to four English meanings for each kanji, from KANJIDIC2. A meaning from Unihan is marked. |
+| 家紋 | Crests |
+| どの家がどの家紋を使ったかは、Kamon Crestsの記録によるものです。 | Kamon Crests records which houses bore each crest. |
+| 人物 | People |
+| ウィキデータに日本国籍の人として載っている、1868年より前に生まれた人です。掲載サイトの多い順に、名字ごとに12人まで表示します。 | Wikidata lists people with Japanese citizenship who were born before 1868. Each name shows up to 12, the most widely covered first. |
+| 記事 | Articles |
+| その名字についての記事が日本語版ウィキペディアにあれば、リンクを付けています。 | A link to the Japanese Wikipedia article on the name, where there is one. |

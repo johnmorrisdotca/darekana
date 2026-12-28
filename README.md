@@ -2,11 +2,15 @@
 
 <https://johnmorrisdotca.github.io/darekana/>
 
-Darekana means “I wonder who it is”. Look up a Japanese family name in English or Japanese.
+Look up a Japanese family name in English or Japanese.
 Type kanji, kana or Latin letters. Try `Ohno`, `Oono`, `Ono` or `大野`.
 
 Choose a spelling to see its readings, character meanings, crests and historical bearers.
 The address includes the spelling, so you can share a name such as `?name=大野`.
+
+## The name
+
+Darekana (誰かな) means “I wonder who it is”.
 
 ## Where the facts come from
 
@@ -49,6 +53,10 @@ See [sources and licences](NOTICE.md) and [Japanese page text](docs/strings-ja.m
 
 表記を選ぶと、読み方、漢字の意味、その名字の家が使った家紋がわかります。その名字を持つ人のうち、1868年より前に生まれた人も一覧で見られます。
 アドレスには選んだ表記が含まれるので、`?name=大野`のように名字を指定したリンクを共有できます。
+
+### 名前
+
+「誰かな」は、「あの人は誰だろう」という意味です。
 
 ### データの出どころ
 

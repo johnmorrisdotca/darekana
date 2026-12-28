@@ -1,27 +1,88 @@
 {
-  "name": "darekana",
+  "name": "@johnmorrisdotca/darekana",
   "version": "0.1.0",
-  "private": true,
   "description": "Look up Japanese family names, their readings, characters, crests and historical bearers. 日本の名字の読み方、漢字の意味、家紋、歴史上の人物を調べます。",
-  "license": "MIT",
+  "keywords": [
+    "japanese",
+    "japanese-names",
+    "japanese-surnames",
+    "surnames",
+    "family-names",
+    "name-search",
+    "name-readings",
+    "surname-dictionary",
+    "kanji",
+    "kana",
+    "hiragana",
+    "katakana",
+    "romaji",
+    "romanization",
+    "furigana",
+    "kanji-meaning",
+    "kamon",
+    "family-crests",
+    "japanese-history",
+    "wikidata",
+    "wikipedia",
+    "kanjidic2",
+    "unihan",
+    "typescript",
+    "esm",
+    "browser",
+    "日本語",
+    "日本人の名前",
+    "名字",
+    "苗字",
+    "姓",
+    "姓氏",
+    "読み方",
+    "ふりがな",
+    "漢字",
+    "ローマ字",
+    "家紋",
+    "日本史"
+  ],
+  "homepage": "https://johnmorrisdotca.github.io/darekana/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/darekana.git"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmorrisdotca/darekana/issues"
+  },
+  "license": "MIT AND CC-BY-SA-4.0 AND Unicode-3.0 AND CC0-1.0",
   "author": "John Morris",
   "type": "module",
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "engines": {
     "node": ">=22"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/package.mjs",
+    "prepack": "pnpm build",
     "data": "node scripts/data.mjs",
     "lint": "biome lint --error-on-warnings .",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json",
     "test": "vitest run",
     "site": "node scripts/site.mjs && kazoku-family-css site",
     "dev": "pnpm site && node scripts/dev.mjs 9575",
     "test:browser": "pnpm site && playwright test",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm site"
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm test && pnpm check:standard && pnpm site",
+    "check:standard": "node scripts/check-standard.mjs"
+  },
+  "dependencies": {
+    "@johnmorrisdotca/dokokana": "0.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/dokokana": "0.1.0",
     "@johnmorrisdotca/jisho": "2.14.0",
     "@johnmorrisdotca/kamon-crests": "1.30.0",
     "@johnmorrisdotca/kazoku-ui": "^2.1.0",
@@ -32,5 +93,30 @@
     "typescript": "5.9.3",
     "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@10.34.10"
+  "files": [
+    "dist",
+    "NOTICE.md",
+    "CHANGELOG.md"
+  ],
+  "packageManager": "pnpm@10.34.10",
+  "publishConfig": {
+    "access": "public"
+  },
+  "family": {
+    "notApplicable": {
+      "readme-family": "The README links to the family directory. The supplied list still describes this package as a site only.",
+      "embed": "The site has a single lookup page and the package returns data.",
+      "embed-panel": "The package has no embeddable view.",
+      "docs-site": "The bilingual README documents the entire API alongside the existing lookup site.",
+      "ja-guides": "The Japanese instructions follow the English instructions in the README.",
+      "usage-tested": "The package tests run the README examples directly.",
+      "usage-in-ci": "The Pages build runs the README tests through the package checks.",
+      "script-tag": "The browser example uses a bundler to resolve the dependency and split the groups.",
+      "iframe": "The site shares a spelling through the page address.",
+      "react": "The same functions return plain objects for any browser framework.",
+      "vue": "The same functions return plain objects for any browser framework.",
+      "svelte": "The same functions return plain objects for any browser framework.",
+      "angular": "The same functions return plain objects for any browser framework."
+    }
+  }
 }

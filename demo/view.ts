@@ -1,4 +1,4 @@
-import { count, type Facts, type Name } from "./search.js";
+import type { Name, NameFacts } from "../src/types.js";
 import { type Key, type Language, text } from "./words.js";
 
 export function node<K extends keyof HTMLElementTagNameMap>(tag: K, value = "", className = "") {
@@ -31,21 +31,21 @@ const sources = {
 };
 
 export function choice(name: Name) {
-  const [kanji, readings] = name;
+  const { kanji, readings } = name;
   const item = node("div");
   item.role = "option";
   item.append(
     japanese(kanji, "kanji"),
-    node("span", readings.map((r) => r[1]).join(" / ")),
-    japanese(readings.map((r) => r[0]).join(" / ")),
-    node("span", count(name).toLocaleString(), "number"),
+    node("span", readings.map((r) => r.latin).join(" / ")),
+    japanese(readings.map((r) => r.kana).join(" / ")),
+    node("span", name.count.toLocaleString(), "number"),
   );
   return item;
 }
 
-export function show(name: Name, facts: Facts, lang: Language) {
+export function show(facts: NameFacts, lang: Language) {
   const say = (key: Key) => text(lang, key);
-  const [kanji, readings] = name;
+  const { kanji, readings } = facts;
   function panel(heading: Key, source: keyof typeof sources) {
     const section = node("section");
     const top = node("div", "", "heading");
@@ -56,15 +56,14 @@ export function show(name: Name, facts: Facts, lang: Language) {
 
   const identity = panel("readings", "Nanori");
   const title = node("h2");
-  title.append(japanese(kanji, "kanji"), node("span", readings[0][1]));
+  title.append(japanese(kanji, "kanji"), node("span", readings[0].latin));
   identity.prepend(title);
   const list = node("ul", "", "readings");
-  const tied = readings[1]?.[2] === readings[0][2];
-  for (const [kana, latin, number] of readings) {
+  for (const { kana, latin, count, usual, tied } of readings) {
     const row = node("li");
     row.append(japanese(kana), node("span", latin));
-    if (number === readings[0][2]) row.append(node("span", say(tied ? "tied" : "usual"), "usual"));
-    row.append(node("span", number.toLocaleString(), "number"));
+    if (usual) row.append(node("span", say(tied ? "tied" : "usual"), "usual"));
+    row.append(node("span", count.toLocaleString(), "number"));
     list.append(row);
   }
   identity.append(list, node("p", say("counts"), "note"));

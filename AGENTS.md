@@ -4,11 +4,12 @@
 
 | | |
 | --- | --- |
-| Package | `darekana` 0.1.0, not published on npm, MIT |
+| Package | `@johnmorrisdotca/darekana` 0.1.0, MIT code, see NOTICE.md for data |
 | Board | `modules` |
 | Title prefix and area | `darekana` |
 | Ports | 9575 for the page, 9576 for tests, 9577 to 9599 reserved |
-| Checks | `pnpm check` and `pnpm test:browser` |
+| Build | `pnpm build` writes the package to `dist/` from `data/` |
+| Checks | `pnpm check` builds the package before `pnpm test` and builds the site. `pnpm test:browser` checks the site in a browser. |
 | Page | <https://johnmorrisdotca.github.io/darekana/>, published by `pages.yml`; `pnpm dev` on 127.0.0.1:9575 |
 | Data | `pnpm data` uses the saved replies in `data/raw/` |
 

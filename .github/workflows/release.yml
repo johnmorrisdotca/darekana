@@ -1,0 +1,20 @@
+name: Release
+# Run by hand (Actions > Release > Run workflow) from main, or push a v<version> tag. The steps are kazoku-ui's shared
+# release workflow (docs/release-workflow.md there): it checks the tag against package.json, runs `pnpm check` unless CI
+# has passed on this commit, tags, and publishes to npm by trusted publishing, with provenance.
+# npm trusts this file by name (npmjs.com > the package > Settings > Trusted Publisher: release.yml), so publishing
+# needs no token and no secret.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+jobs:
+  release:
+    uses: johnmorrisdotca/kazoku-ui/.github/workflows/reusable-release.yml@v2.1.0
+    with:
+      require-ci-workflow: ci.yml
+      github-release: true
